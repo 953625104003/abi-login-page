@@ -1,64 +1,99 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Login Page</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login System</title>
+
 <style>
-body {
-    font-family: Arial;
-    background: #f2f2f2;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
 }
 
-.box {
-    background: white;
-    padding: 30px;
-    border-radius: 10px;
-    width: 300px;
-    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
 }
 
-h2 {
-    text-align: center;
+.container{
+    background:white;
+    padding:35px;
+    width:350px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
 }
 
-input {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+h2{
+    text-align:center;
+    margin-bottom:20px;
 }
 
-button {
-    width: 100%;
-    padding: 10px;
-    background: #0078d7;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
 }
 
-button:hover {
-    background: #005fa3;
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#4facfe;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+#message{
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
 }
 </style>
 </head>
+
 <body>
 
-<div class="box">
+<div class="container">
     <h2>Login</h2>
 
-    <input type="text" placeholder="Username">
-    <input type="password" placeholder="Password">
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
 
-    <button onclick="alert('Login clicked! (demo only)')">
-        Login
-    </button>
+    <button onclick="login()">Login</button>
+
+    <p id="message"></p>
 </div>
+
+<script>
+function login(){
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if(username === "admin" && password === "1234"){
+        document.getElementById("message").innerHTML =
+        "✅ Login Successful";
+    }
+    else{
+        document.getElementById("message").innerHTML =
+        "❌ Invalid Username or Password";
+    }
+}
+</script>
 
 </body>
 </html>
